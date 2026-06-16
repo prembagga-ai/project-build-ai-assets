@@ -1,0 +1,465 @@
+Build a complete mobile-first retail grooming compliance application for a clothing retail brand similar to The Souled Store.
+
+The application should be designed as a Progressive Web App (PWA) that behaves like a native mobile application on Android phones and tablets used inside retail stores.
+
+The app will be used across 70+ stores in multiple cities for monitoring grooming, dress code, and appearance compliance of sales staff.
+
+The system should be optimized for:
+
+* mobile devices
+* shared store devices
+* low-tech retail staff
+* fast operational workflows
+* geo-location validation
+* camera-based submissions
+
+The application should feel like a real operational retail field app and not a generic admin dashboard.
+
+---
+
+## TECH STACK REQUIREMENTS
+
+Use modern scalable technologies.
+
+Frontend:
+
+* React
+* TypeScript
+* Tailwind CSS
+* ShadCN UI
+* Framer Motion
+* React Router
+* PWA support
+
+Backend:
+
+* Node.js
+* Express.js
+* TypeScript
+
+Database:
+
+* PostgreSQL
+
+ORM:
+
+* Prisma ORM
+
+Authentication:
+
+* JWT authentication
+* Store-session-based authentication
+
+Other Integrations:
+
+* Camera API
+* Geo-location API
+* Image upload handling
+* Responsive mobile UI
+* Offline-ready PWA support
+
+---
+
+## APPLICATION TYPE
+
+Build this as:
+
+* Mobile-first Progressive Web App (PWA)
+* Installable on Android devices
+* Responsive for tablets and phones
+* Optimized for portrait mode
+
+---
+
+## CORE OPERATIONAL MODEL
+
+This platform does NOT use employee email login.
+
+Instead:
+
+* Each retail store has a Store ID and geo-coordinates
+* Only Store Managers can start a store session
+* Employees use the same logged-in device/session
+* Employees do not have accounts
+* Store assignment is automatic using geo-location
+
+---
+
+## USER ROLES
+
+1. Store Session User
+2. Audit Team
+3. HQ/Admin
+
+---
+
+## STORE LOGIN FLOW
+
+Create a geo-location-based login flow.
+
+Flow:
+
+1. Store manager enters Store ID
+2. App requests live geo-location
+3. System validates store geo-radius
+4. Login succeeds only within allowed radius
+
+Rules:
+
+* allowed radius = 50–100 meters
+* if outside radius:
+
+  * block login
+  * show validation error
+
+After login:
+
+* auto-load store details
+* auto-load city/store mapping
+* maintain persistent store session
+
+---
+
+## EMPLOYEE SUBMISSION FLOW
+
+Create a super-fast mobile submission workflow.
+
+Required Fields:
+
+* Employee Code
+* Employee Name
+* Store ID (auto-detected)
+* Store Name (auto-detected)
+* City (auto-detected)
+* Timestamp (automatic)
+* Geo-coordinates (automatic)
+* Live selfie image
+* Full-body image
+
+Submission Flow:
+
+1. Enter Employee Code
+2. Enter Employee Name
+3. Capture selfie using live camera
+4. Capture full-body image
+5. Validate geo-location
+6. Display detected store details
+7. Submit for audit
+
+Rules:
+
+* no manual store selection
+* one submission per employee per shift/day
+* block submissions outside geo-radius
+
+---
+
+## CAMERA REQUIREMENTS
+
+Strongly prioritize:
+
+* live camera capture
+* direct mobile camera access
+* disable gallery upload by default
+
+Features:
+
+* instant camera open
+* image preview
+* retake image
+* image compression
+* fast upload
+* low bandwidth optimization
+
+---
+
+## MOBILE UX REQUIREMENTS
+
+The app should be fully mobile-first.
+
+Optimize for:
+
+* Android phones
+* tablets
+* portrait orientation
+* touch interaction
+* low-tech users
+
+UI Requirements:
+
+* large buttons
+* thumb-friendly navigation
+* minimal typing
+* bottom navigation
+* smooth transitions
+* fast loading
+
+The employee workflow should take less than 15 seconds.
+
+---
+
+## STORE SESSION SCREEN
+
+Main mobile screen should include:
+
+* Employee Code input
+* Employee Name input
+* Selfie capture button
+* Full-body capture button
+* Auto-detected store details
+* Submit button
+
+Secondary Screen:
+
+* Submission history
+* Approval/rejection status
+* Auditor comments
+
+---
+
+## AUDIT TEAM PANEL
+
+Create a professional audit moderation dashboard.
+
+---
+
+## AUDIT DASHBOARD
+
+Show:
+
+* Pending submissions
+* Approved today
+* Rejected today
+* Re-submitted cases
+* Geo-validation failures
+* Suspicious uploads
+* Store-wise pending queues
+
+---
+
+## FILTERS & SEARCH
+
+Add filters:
+
+* City
+* Store
+* Employee Code
+* Employee Name
+* Date
+* Status
+* Auditor
+* Geo-validation status
+
+---
+
+## SUBMISSION REVIEW SCREEN
+
+Auditor should view:
+
+* Employee selfie
+* Full-body image
+* Full-size preview
+* Employee details
+* Store details
+* Timestamp
+* Geo-validation status
+* Distance from store
+* Submission history
+* Rejection history
+
+---
+
+## AUDIT ACTIONS
+
+Buttons:
+
+* Approve
+* Reject
+* Needs Improvement
+
+---
+
+## REJECTION FLOW
+
+Predefined rejection reasons:
+
+* Uniform improper
+* Hair not groomed
+* Beard not maintained
+* Missing ID badge
+* Untidy appearance
+* Improper footwear
+* Non-compliant attire
+* Poor hygiene
+
+Features:
+
+* multi-select reasons
+* optional comment field
+
+---
+
+## SPECIAL AUDIT FLAGS
+
+Show warning badges for:
+
+* Geo-location mismatch
+* Repeat rejected employee
+* Multiple submissions in short time
+* Missing full-body image
+* Suspicious upload activity
+
+---
+
+## HQ / ADMIN DASHBOARD
+
+Create a centralized analytics dashboard.
+
+---
+
+## METRICS
+
+Submission Metrics:
+
+* Total submissions today
+* Approval %
+* Rejection %
+* Pending audits
+* Re-submissions
+
+Store Metrics:
+
+* Store-wise compliance %
+* Top performing stores
+* Lowest performing stores
+
+City Metrics:
+
+* City-wise compliance
+* Daily submission counts
+
+Employee Metrics:
+
+* Repeat rejected employees
+* Most compliant employees
+
+Geo Metrics:
+
+* Geo-validation failures
+* Out-of-range attempts
+* Suspicious uploads
+
+Audit Metrics:
+
+* Audits completed
+* Average review time
+
+---
+
+## DASHBOARD VISUALS
+
+Include:
+
+* Compliance trend charts
+* Store ranking tables
+* City comparison graphs
+* Status charts
+* Geo-validation alerts
+
+---
+
+## ADMIN MANAGEMENT
+
+Create admin modules for:
+
+* Cities
+* Stores
+* Store geo-coordinates
+* Geo-radius settings
+* Audit users
+* Permissions
+
+---
+
+## DATABASE STRUCTURE
+
+Create Prisma schema/models for:
+
+* Stores
+* Cities
+* StoreGeoLocations
+* EmployeeSubmissions
+* AuditReviews
+* RejectionReasons
+* GeoValidationLogs
+* AuditLogs
+* Users
+
+---
+
+## IMPORTANT BUSINESS LOGIC
+
+1. Store-session-based authentication only
+2. Employees do not have accounts
+3. Geo-validation mandatory
+4. Auto-store assignment only
+5. One submission per employee per shift/day
+6. Timestamp tracking mandatory
+7. Geo-coordinates stored with every submission
+8. Session active only within geo-radius
+9. Shared-device optimized flow
+
+---
+
+## PWA REQUIREMENTS
+
+Implement:
+
+* installable PWA
+* service worker
+* offline support
+* mobile splash screen
+* app manifest
+* offline retry handling
+* mobile home-screen support
+
+---
+
+## DESIGN SYSTEM
+
+Design style:
+
+* Premium enterprise SaaS
+* Modern retail operations UI
+* Clean mobile interface
+* Soft shadows
+* Rounded cards
+* Professional analytics dashboard
+* Smooth animations
+* High usability
+
+Use:
+
+* dark/light mode support
+* responsive layouts
+* premium typography
+* operational dashboard styling
+
+---
+
+## OUTPUT REQUIREMENTS
+
+Generate:
+
+* Complete frontend
+* Complete backend
+* Prisma schema
+* API routes
+* Authentication system
+* Dummy data
+* Responsive layouts
+* PWA setup
+* Mobile-ready experience
+* Production-style architecture
+
+The final result should feel like a real production-ready retail operations mobile application used by enterprise retail chains.
